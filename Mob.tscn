@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://pfrjhe7fvoka"]
+
+[ext_resource type="Script" uid="uid://d175fsdsfxn01" path="res://Mob.gd" id="1_wujgv"]
+[ext_resource type="Texture2D" uid="uid://ckckxu7414jol" path="res://art/todos.png" id="2_r6b5h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6frnq"]
+atlas = ExtResource("2_r6b5h")
+region = Rect2(304, 6, 152, 158)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gguu4"]
+atlas = ExtResource("2_r6b5h")
+region = Rect2(141, 6, 141, 162)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpg5f"]
+atlas = ExtResource("2_r6b5h")
+region = Rect2(391, 223, 193, 204)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bhu7"]
+atlas = ExtResource("2_r6b5h")
+region = Rect2(0, 216, 160, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejbti"]
+atlas = ExtResource("2_r6b5h")
+region = Rect2(176, 181, 171, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ch7wj"]
+atlas = ExtResource("2_r6b5h")
+region = Rect2(7, 13, 129, 207)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4v8o"]
+atlas = ExtResource("2_r6b5h")
+region = Rect2(455, 13, 129, 207)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n0g06"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6frnq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gguu4")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpg5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5bhu7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejbti")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ch7wj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x4v8o")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ar8e5"]
+radius = 32.94036
+height = 65.88072
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=1415668908 groups=["enemy"]]
+position = Vector2(280, 311)
+rotation = -1.546033
+collision_layer = 2
+collision_mask = 9
+gravity_scale = 0.0
+script = ExtResource("1_wujgv")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2034749239]
+position = Vector2(0.27686977, 11.176962)
+rotation = 1.5307785
+scale = Vector2(1.0191166, 1.0200307)
+sprite_frames = SubResource("SpriteFrames_n0g06")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1467504066]
+visibility_layer = 3
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ar8e5")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=571596579]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://gyiqw4b0ytf0"]
+
+[ext_resource type="Script" uid="uid://d1eqlf143q606" path="res://hud.gd" id="1_efote"]
+[ext_resource type="FontFile" uid="uid://cu0tuf0wjdsqo" path="res://art/UnifrakturCook-Bold.ttf" id="2_efote"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1790156574]
+script = ExtResource("1_efote")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=101325114]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -244.0
+offset_right = 244.0
+offset_bottom = 78.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_efote")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="." unique_id=628465802]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -72.0
+offset_right = 240.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.16078432, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_efote")
+theme_override_font_sizes/font_size = 70
+text = "Defy the Heavens."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="MessageTimer" type="Timer" parent="." unique_id=779247459]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartButton" type="Button" parent="." unique_id=2012939073]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -140.0
+offset_right = 100.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_efote")
+theme_override_font_sizes/font_size = 64
+text = "Start"
+
+[node name="PauseMenu" type="Panel" parent="." unique_id=345400731]
+process_mode = 2
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PauseMenu" unique_id=1671685944]
+layout_mode = 0
+offset_left = 131.0
+offset_top = 160.0
+offset_right = 338.0
+offset_bottom = 248.0
+theme_override_font_sizes/font_size = 64
+text = "PAUSA"
+
+[node name="Reanudar" type="Button" parent="PauseMenu" unique_id=1021334817]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 456.0
+offset_right = 397.0
+offset_bottom = 552.0
+theme_override_font_sizes/font_size = 64
+text = "Reanudar"
+
+[node name="GameOverMenu" type="Panel" parent="." unique_id=53317295]
+process_mode = 2
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverLabel" type="Label" parent="GameOverMenu" unique_id=1665803186]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 168.0
+offset_right = 839.0
+offset_bottom = 256.0
+theme_override_fonts/font = ExtResource("2_efote")
+theme_override_font_sizes/font_size = 64
+text = "GAME OVER"
+
+[node name="FinalScoreLabel" type="Label" parent="GameOverMenu" unique_id=991191779]
+layout_mode = 0
+offset_left = 552.0
+offset_top = 368.0
+offset_right = 778.0
+offset_bottom = 451.0
+theme_override_fonts/font = ExtResource("2_efote")
+theme_override_font_sizes/font_size = 60
+text = "Score: 0"
+
+[node name="RetryButton" type="Button" parent="GameOverMenu" unique_id=1512034984]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 456.0
+offset_right = 797.0
+offset_bottom = 547.0
+theme_override_fonts/font = ExtResource("2_efote")
+theme_override_font_sizes/font_size = 60
+text = "Reintentar"
+
+[node name="LivesLabel" type="Label" parent="." unique_id=89976378]
+offset_left = 40.0
+offset_top = 648.0
+offset_right = 144.0
+offset_bottom = 690.0
+theme_override_colors/font_color = Color(0.16470589, 0.015686275, 0.07450981, 1)
+theme_override_fonts/font = ExtResource("2_efote")
+theme_override_font_sizes/font_size = 32
+text = "Lives: 3"
+
+[connection signal="timeout" from="MessageTimer" to="." method="_on_message_timer_timeout"]
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="PauseMenu/Reanudar" to="." method="_on_reanudar_pressed"]
+[connection signal="pressed" from="GameOverMenu/RetryButton" to="." method="_on_retry_button_pressed"]

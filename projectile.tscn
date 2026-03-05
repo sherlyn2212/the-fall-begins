@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://pbkwyg4f5tal"]
+
+[ext_resource type="Script" uid="uid://bqbpsi6jey3g6" path="res://projectile.gd" id="1_a85iw"]
+[ext_resource type="Texture2D" uid="uid://bqa0kkmg7vuhd" path="res://art/bola_d_fazul.png" id="2_qxf0c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qxf0c"]
+radius = 16.0
+
+[node name="Projectile" type="Area2D" unique_id=676919738]
+position = Vector2(-104, 128)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_a85iw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=732308744]
+position = Vector2(152, -136)
+shape = SubResource("CircleShape2D_qxf0c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=263294525]
+z_index = 10
+position = Vector2(152, -143.99998)
+scale = Vector2(0.10526317, 0.11647117)
+texture = ExtResource("2_qxf0c")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=363220909]
+position = Vector2(152, -128)
+amount = 15
+lifetime = 0.3
+spread = 20.0
+color = Color(0, 0.3764706, 0.8235294, 1)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

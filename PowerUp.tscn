@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d337iy41ij624"]
+
+[ext_resource type="Script" uid="uid://fk5ixdf7mlf3" path="res://power_up.gd" id="1_1jq60"]
+[ext_resource type="Texture2D" uid="uid://m7c51acp0hgm" path="res://art/libroO-removebg-preview.png" id="2_d6dyl"]
+[ext_resource type="Texture2D" uid="uid://r8lgftugrypf" path="res://art/dominio.png" id="3_imnbn"]
+[ext_resource type="Texture2D" uid="uid://68q2x4keet1s" path="res://art/rebelion.png" id="4_kmt44"]
+[ext_resource type="AudioStream" uid="uid://fi7vj63ig7po" path="res://art/Seraphim_Voice8.wav" id="5_imnbn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d6dyl"]
+radius = 18.027756
+
+[node name="PowerUp" type="Area2D" unique_id=745157374 groups=["powerup"]]
+position = Vector2(45, 65)
+collision_layer = 4
+script = ExtResource("1_1jq60")
+texture_ira = ExtResource("2_d6dyl")
+texture_dominio = ExtResource("3_imnbn")
+texture_rebelion = ExtResource("4_kmt44")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1535408847]
+position = Vector2(7, -63)
+shape = SubResource("CircleShape2D_d6dyl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=905676563]
+position = Vector2(7.9999924, -65.000015)
+scale = Vector2(0.084645666, 0.09826896)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="." unique_id=1517693645]
+stream = ExtResource("5_imnbn")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

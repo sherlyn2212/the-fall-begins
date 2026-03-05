@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://c243shsquu6rq"]
+
+[ext_resource type="Script" uid="uid://dbmrjg286uka2" path="res://enemy_hunter.gd" id="1_vj03f"]
+[ext_resource type="Texture2D" uid="uid://bg0tbmur5ekw1" path="res://art/SEGUIDOR.png" id="2_vj03f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmngg"]
+atlas = ExtResource("2_vj03f")
+region = Rect2(0, 0, 255, 488)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gxkc"]
+atlas = ExtResource("2_vj03f")
+region = Rect2(255, 0, 255, 488)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n0g06"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dmngg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6gxkc")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ar8e5"]
+radius = 44.96144
+height = 125.763275
+
+[node name="RigidBody2D" type="CharacterBody2D" unique_id=650751952 groups=["enemy"]]
+position = Vector2(136, 12)
+rotation = -1.546033
+collision_layer = 2
+collision_mask = 9
+script = ExtResource("1_vj03f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2034749239]
+position = Vector2(38.096653, -36.954628)
+rotation = 1.5307785
+scale = Vector2(0.569225, 0.5885618)
+sprite_frames = SubResource("SpriteFrames_n0g06")
+animation = &"walk"
+frame = 1
+frame_progress = 0.1943348
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1467504066]
+visibility_layer = 3
+position = Vector2(61.01532, -40.52321)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ar8e5")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=571596579]

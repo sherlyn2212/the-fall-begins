@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://2yme1tv3v1jm"]
+
+[ext_resource type="Script" uid="uid://uup8n0bnqr2a" path="res://explosion_particles.gd" id="1_37tx1"]
+
+[sub_resource type="Gradient" id="Gradient_37tx1"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kfj16"]
+gradient = SubResource("Gradient_37tx1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jl3bp"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 0, 0)
+color = Color(0.827451, 0, 0, 1)
+
+[node name="ExplosionParticles" type="GPUParticles2D" unique_id=1132676402]
+position = Vector2(99, -97)
+emitting = false
+amount = 30
+texture = SubResource("GradientTexture2D_kfj16")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_jl3bp")
+script = ExtResource("1_37tx1")
